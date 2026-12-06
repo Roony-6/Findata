@@ -125,8 +125,93 @@ body {
   font-size: .9rem;
 }
 
+/* ----- Inicio: tarjetas KPI (G1) ----- */
+/* Tema del curso: grid para la fila de indicadores. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.kpi {
+  position: relative;
+  background: var(--superficie);
+  border-radius: var(--radio);
+  padding: 16px 16px 16px 22px;
+  overflow: hidden;
+}
+/* Tema del curso: pseudoelemento ::before como marca lateral del KPI. */
+.kpi::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 6px;
+  background: var(--acento);
+}
+.kpi__etiqueta { display: block; font-size: .85rem; color: #51606e; }
+.kpi__valor { display: block; font-size: 1.6rem; font-weight: 700; color: var(--primario); }
+
+/* ----- Formulario de filtros (F1) ----- */
+.filtros {
+  background: var(--blanco);
+  border: 1px solid #e2eaf2;
+  border-radius: var(--radio);
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: var(--sombra);
+}
+.filtros__fila { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+.campo__label { color: #51606e; }
+.campo__select {
+  padding: 8px;
+  border: 1px solid #c7d6e6;
+  border-radius: 6px;
+  background: var(--blanco);
+  color: var(--texto);
+}
+.campo__select:focus-visible { outline: 2px solid var(--secundario); outline-offset: 1px; }
+
+/* ----- Tablero de gráficas (G2, G3, G4) ----- */
+/* Tema del curso: grid con grid-template-areas para el dashboard. */
+.tablero {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas:
+    "g2 g4"
+    "g3 g4";
+  margin-bottom: 24px;
+}
+.tablero__g2 { grid-area: g2; }
+.tablero__g3 { grid-area: g3; }
+.tablero__g4 { grid-area: g4; }
+.grafica {
+  background: var(--blanco);
+  border: 1px solid #e2eaf2;
+  border-radius: var(--radio);
+  padding: 16px;
+  margin: 0;
+  box-shadow: var(--sombra);
+}
+.grafica__titulo { font-weight: 700; color: var(--primario); margin-bottom: 10px; }
+.grafica__lienzo { position: relative; height: 280px; }
+.grafica__tabla { margin-top: 12px; }
+.grafica__tabla summary { cursor: pointer; color: var(--secundario); }
+
+/* ----- Tablas de datos ----- */
+.tabla { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .9rem; }
+.tabla th { background: var(--primario); color: var(--blanco); text-align: left; padding: 8px; }
+.tabla td { padding: 8px; border-bottom: 1px solid #e2eaf2; }
+/* Tema del curso: pseudoclase :nth-child(even) para filas alternas. */
+.tabla tbody tr:nth-child(even) { background: var(--superficie); }
+
 /* Tema del curso: media query para pantallas angostas (celular). */
 @media (max-width: 640px) {
   .encabezado__contenido { flex-direction: column; align-items: flex-start; }
   .menu { width: 100%; }
+}
+/* En pantallas medianas/chicas, el tablero pasa a una sola columna. */
+@media (max-width: 800px) {
+  .tablero { grid-template-columns: 1fr; grid-template-areas: "g2" "g3" "g4"; }
 }
