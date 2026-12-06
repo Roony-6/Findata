@@ -1,0 +1,132 @@
+/* ============================================================
+   findata.css — Hoja de estilos única de FinData.
+   Los comentarios "Tema del curso" marcan los conceptos de CSS.
+   ============================================================ */
+
+/* Tema del curso: variables CSS con la paleta (tabla 11.1 del diseño). */
+:root {
+  --primario:   #0B2D5B;
+  --secundario: #1E6BB8;
+  --acento:     #00B4D8;
+  --superficie: #E6EEF6;
+  --texto:      #2E3A46;
+  --blanco:     #ffffff;
+  --radio: 8px;
+  --sombra: 0 1px 4px rgba(11, 45, 91, .12);
+  --ancho-max: 1100px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: #f7fafd;
+  line-height: 1.5;
+}
+
+/* Tema del curso: position: sticky fija el encabezado al hacer scroll.
+   Tema del curso: flexbox para alinear la marca y el menú. */
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--primario);
+  color: var(--blanco);
+  box-shadow: var(--sombra);
+}
+.encabezado__contenido {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 16px;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.marca { font-size: 1.4rem; font-weight: 700; letter-spacing: .5px; text-decoration: none; }
+.marca__fin  { color: var(--blanco); }
+.marca__data { color: var(--acento); }
+
+/* Tema del curso: flexbox para la lista del menú. */
+.menu { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.menu__enlace {
+  display: block;
+  padding: 8px 14px;
+  color: var(--blanco);
+  text-decoration: none;
+  border-radius: var(--radio);
+  position: relative;
+}
+/* Tema del curso: pseudoclases :hover y :focus-visible. */
+.menu__enlace:hover { background: rgba(255, 255, 255, .12); }
+.menu__enlace:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* Tema del curso: selector de atributo [aria-current] + pseudoelemento ::after
+   para subrayar en cian la página activa. */
+.menu__enlace[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 14px; right: 14px; bottom: 4px;
+  height: 3px;
+  background: var(--acento);
+  border-radius: 2px;
+}
+
+/* Contenedor principal */
+.contenido {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.pagina__titulo { color: var(--primario); margin: 0 0 4px; }
+.pagina__intro  { color: #51606e; margin: 0 0 24px; }
+
+/* Tarjetas y avisos */
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid #e2eaf2;
+  border-radius: var(--radio);
+  padding: 20px;
+  box-shadow: var(--sombra);
+}
+.aviso {
+  background: var(--superficie);
+  border-left: 4px solid var(--acento);
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin: 16px 0;
+}
+
+/* Botón de acción principal (fondo cian, texto azul marino). */
+.boton {
+  display: inline-block;
+  background: var(--acento);
+  color: var(--primario);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: var(--radio);
+  border: none;
+  cursor: pointer;
+}
+.boton:hover { filter: brightness(1.05); }
+.boton:focus-visible { outline: 2px solid var(--primario); outline-offset: 2px; }
+
+/* Pie de página */
+.pie {
+  background: var(--primario);
+  color: #cdd9e8;
+  text-align: center;
+  padding: 16px;
+  font-size: .9rem;
+}
+
+/* Tema del curso: media query para pantallas angostas (celular). */
+@media (max-width: 640px) {
+  .encabezado__contenido { flex-direction: column; align-items: flex-start; }
+  .menu { width: 100%; }
+}
