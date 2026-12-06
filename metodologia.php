@@ -1,9 +1,9 @@
 <?php
 /**
  * metodologia.php — Página de Metodología de FinData.
- * En la Fase 5 usará MetodologiaControlador; por ahora solo muestra la plantilla.
+ * Carga el arranque, crea su controlador y le pide mostrar la página.
  */
 require __DIR__ . '/app/nucleo/arranque.php';
 
-$vista = new Vista();
-$vista->mostrar('metodologia', array('titulo' => 'Metodología', 'activo' => 'metodologia'));
+$controlador = new MetodologiaControlador();
+$controlador->mostrar();

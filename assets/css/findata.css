@@ -249,3 +249,21 @@ body {
 @media (max-width: 800px) {
   .tablero-dos { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   Metodología (Fase 5)
+   ============================================================ */
+.metodologia { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; }
+/* Tema del curso: position: sticky para el índice de contenido. */
+.indice { position: sticky; top: 76px; background: var(--superficie); border-radius: var(--radio); padding: 14px 16px; }
+.indice h2 { margin: 0 0 8px; font-size: 1rem; color: var(--primario); }
+.indice a { display: block; padding: 4px 0; color: var(--secundario); text-decoration: none; }
+.indice a:hover { text-decoration: underline; }
+.seccion { margin-bottom: 32px; scroll-margin-top: 76px; }
+.meto-conteo { color: #51606e; font-size: .9rem; }
+.contenido-meto code { background: var(--superficie); padding: 1px 5px; border-radius: 4px; }
+
+@media (max-width: 800px) {
+  .metodologia { grid-template-columns: 1fr; }
+  .indice { position: static; }
+}
