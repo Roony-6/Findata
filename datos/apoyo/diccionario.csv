@@ -1,0 +1,81 @@
+tabla,numero,campo,identificador,tipo,longitud,nulos,descripcion
+historico_nacional,1,Clave Periodo,clave_periodo,Texto (PK),6,No,"Año + trimestre, de 20104T a 20261T"
+historico_nacional,2,Año,anio,Entero,4,No,"Año calendario, 2010 a 2026"
+historico_nacional,3,Trimestre,trimestre,"Texto, catálogo",2,No,"1T, 2T, 3T o 4T"
+historico_nacional,4,"Infraestructura Banca, Socap y Sofipo - Sucursales",sucursales,Entero,5,No,"Sucursales de banca, Socap y Sofipo"
+historico_nacional,5,"Infraestructura Banca, Socap y Sofipo - Cajeros automáticos",cajeros,Entero,5,No,Cajeros automáticos
+historico_nacional,6,"Infraestructura Banca, Socap y Sofipo - TPV",tpv,Entero (formato decimal),7,No,Terminales punto de venta
+historico_nacional,7,"Infraestructura Banca, Socap y Sofipo - Establecimientos con TPV",establecimientos_tpv,Entero (formato decimal),6,"Sí: 20104T, 20111T",Comercios que operan con TPV
+historico_nacional,8,"Infraestructura Banca, Socap y Sofipo - Corresponsales únicos",corresponsales_unicos,Entero,5,No,Módulos únicos de corresponsalía
+historico_nacional,9,"Infraestructura Banca, Socap y Sofipo - Cuentas ligadas a celular",cuentas_celular,Entero (formato decimal),9,Sí: 20104T a 20113T,Cuentas asociadas a teléfono celular
+historico_nacional,10,"Infraestructura Banca, Socap y Sofipo - Transacciones en cajeros",trx_cajeros,Entero (formato decimal),9,"Sí: 20104T, 20111T",Operaciones del trimestre en cajeros
+historico_nacional,11,"Infraestructura Banca, Socap y Sofipo - Transacciones en TPV",trx_tpv,Entero (formato decimal),9,"Sí: 20104T, 20111T",Operaciones del trimestre en TPV
+historico_nacional,12,Captación Banca - Ahorro,capt_banca_ahorro,Entero (formato decimal),7,"Sí: 20104T, 20111T",Cuentas de ahorro en banca
+historico_nacional,13,Captación Banca - Plazo,capt_banca_plazo,Entero (formato decimal),7,"Sí: 20104T, 20111T",Cuentas de depósito a plazo en banca
+historico_nacional,14,Captación Banca - Total,capt_banca_total,Entero (formato decimal),9,"Sí: 20104T, 20111T",Total de cuentas de captación en banca
+historico_nacional,15,Crédito Banca - Personal,cred_banca_personal,Entero (formato decimal),8,"Sí: 20104T, 20111T",Créditos personales en banca
+historico_nacional,16,Crédito Banca - Nómina,cred_banca_nomina,Entero (formato decimal),7,"Sí: 20104T, 20111T",Créditos de nómina en banca
+historico_nacional,17,Crédito Banca - Hipotecario,cred_banca_hipotecario,Entero (formato decimal),7,"Sí: 20104T, 20111T",Créditos hipotecarios en banca
+historico_nacional,18,Crédito Banca - Total,cred_banca_total,Entero (formato decimal),8,"Sí: 20104T, 20111T",Total de créditos en banca
+compartidas,1,Clave Estado,clave_estado,Entero (PK),2,No,"Clave de la entidad federativa, 1 a 32"
+compartidas,2,Región,region,"Texto, catálogo",20,No,Región de la CNBV (ver catálogo abajo)
+compartidas,3,Estado,estado,Texto,19,No,Nombre de la entidad federativa
+compartidas,4,Número de municipios,num_municipios,Entero,3,No,"Municipios o demarcaciones, 5 a 570"
+compartidas,5,Población total,poblacion_total,Entero,8,No,Población total de referencia
+compartidas,6,Población adulta,poblacion_adulta,Entero,8,No,Población adulta total
+compartidas,7,Población adulta Mujeres,poblacion_adulta_mujeres,Entero,7,No,Población adulta femenina
+compartidas,8,Población adulta Hombres,poblacion_adulta_hombres,Entero,7,No,Población adulta masculina
+infraestructura_estados,9,Todos los sectores (Infraestructura) - Corresponsales Número,ts_corresponsales,Entero,4,No,"Corresponsales, todos los sectores"
+infraestructura_estados,10,Todos los sectores (Infraestructura) - Sucursales Número,ts_sucursales,Entero,4,No,"Sucursales, todos los sectores"
+infraestructura_estados,11,Todos los sectores (Infraestructura) - Cajeros automáticos Número,ts_cajeros,Entero,4,No,"Cajeros automáticos, todos los sectores"
+infraestructura_estados,12,Todos los sectores (Infraestructura) - TPV Número,ts_tpv,Entero,6,No,"TPV, todos los sectores"
+infraestructura_estados,13,Todos los sectores (Infraestructura) - Establecimientos con TPV Número,ts_establecimientos_tpv,Entero,6,No,"Comercios con TPV, todos los sectores"
+infraestructura_estados,14,Todos los sectores (Infraestructura) - Cuentas que efectúan transacciones por celular Número,ts_cuentas_trx_celular,Entero,8,No,"Cuentas con transacciones por celular, todos los sectores"
+infraestructura_estados,15,Todos los sectores (Transacciones) - Transacciones en cajeros automáticos Número,ts_trx_cajeros,Entero,8,No,"Operaciones en cajeros, todos los sectores"
+infraestructura_estados,16,Todos los sectores (Transacciones) - Transacciones en TPV Número,ts_trx_tpv,Entero,9,No,"Operaciones en TPV, todos los sectores"
+infraestructura_estados,17,Banca múltiple (Infraestructura) - Sucursales Número,bm_sucursales,Entero,4,No,Sucursales de banca múltiple
+infraestructura_estados,18,Banca múltiple (Infraestructura) - Cajeros automáticos Número,bm_cajeros,Entero,4,No,Cajeros de banca múltiple
+infraestructura_estados,19,Banca múltiple (Infraestructura) - TPV Número,bm_tpv,Entero,6,No,TPV de banca múltiple
+infraestructura_estados,20,Banca múltiple (Infraestructura) - Establecimientos con TPV Número,bm_establecimientos_tpv,Entero,6,No,Comercios con TPV de banca múltiple
+infraestructura_estados,21,Banca múltiple (Infraestructura) - Cuentas que efectúan transacciones por celular Número,bm_cuentas_trx_celular,Entero,8,No,"Cuentas con transacciones por celular, banca múltiple"
+infraestructura_estados,22,Banca múltiple (Transacciones) - Transacciones en cajeros automáticos Número,bm_trx_cajeros,Entero,8,No,"Operaciones en cajeros, banca múltiple"
+infraestructura_estados,23,Banca múltiple (Transacciones) - Transacciones en TPV Número,bm_trx_tpv,Entero,9,No,"Operaciones en TPV, banca múltiple"
+infraestructura_estados,24,Banca de desarrollo (Infraestructura) - Sucursales Número,bd_sucursales,Entero,3,No,Sucursales de banca de desarrollo
+infraestructura_estados,25,Banca de desarrollo (Infraestructura) - Cajeros automáticos Número,bd_cajeros,Entero,3,No,Cajeros de banca de desarrollo
+infraestructura_estados,26,Banca de desarrollo (Infraestructura) - TPV Número,bd_tpv,Entero,3,No,TPV de banca de desarrollo
+captacion_estados,9,Todos los sectores (Banca) - Ahorro Número de cuentas,ts_banca_ahorro,Entero,6,No,Cuentas de ahorro en banca
+captacion_estados,10,Todos los sectores (Banca) - Depósitos a plazo Número de cuentas,ts_banca_plazo,Entero,7,No,Cuentas de depósito a plazo en banca
+captacion_estados,11,Todos los sectores (Banca) - Transaccionales Nivel 1 Número de cuentas,ts_banca_trx_n1,Entero,4,No,Cuentas transaccionales nivel 1 en banca
+captacion_estados,12,Todos los sectores (Banca) - Transaccionales Nivel 2 Número de cuentas,ts_banca_trx_n2,Entero,8,No,Cuentas transaccionales nivel 2 en banca
+captacion_estados,13,Todos los sectores (Banca) - Transaccionales Nivel 3 Número de cuentas,ts_banca_trx_n3,Entero,6,No,Cuentas transaccionales nivel 3 en banca
+captacion_estados,14,Todos los sectores (Banca) - Transaccionales Nivel 4 Número de cuentas,ts_banca_trx_n4,Entero,8,No,Cuentas transaccionales nivel 4 en banca
+captacion_estados,15,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Ahorro Número de cuentas,eacp_ahorro,Entero,7,No,Cuentas de ahorro en EACP
+captacion_estados,16,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Depósitos a plazo Número de cuentas,eacp_plazo,Entero,6,No,Cuentas de depósito a plazo en EACP
+captacion_estados,17,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Depósitos a la vista Número de cuentas,eacp_vista,Entero,7,No,Cuentas de depósito a la vista en EACP
+captacion_estados,18,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Tarjetas de débito Número,eacp_tarjetas_debito,Entero,7,No,Tarjetas de débito en EACP
+captacion_estados,19,Todos los sectores (Total) - Total Número de cuentas,total_cuentas,Entero,8,No,"Total de cuentas de captación, todos los sectores"
+captacion_estados,20,Banca múltiple (Captación) - Ahorro Número de cuentas,bm_ahorro,Entero,6,No,Cuentas de ahorro en banca múltiple
+captacion_estados,21,Banca múltiple (Captación) - Depósitos a plazo Número de cuentas,bm_plazo,Entero,6,No,Cuentas a plazo en banca múltiple
+captacion_estados,22,Banca múltiple (Captación) - Transaccionales Nivel 1 Número de cuentas,bm_trx_n1,Entero,4,No,"Cuentas transaccionales nivel 1, banca múltiple"
+captacion_estados,23,Banca múltiple (Captación) - Transaccionales Nivel 2 Número de cuentas,bm_trx_n2,Entero,8,No,"Cuentas transaccionales nivel 2, banca múltiple"
+captacion_estados,24,Banca múltiple (Captación) - Transaccionales Nivel 3 Número de cuentas,bm_trx_n3,Entero,6,No,"Cuentas transaccionales nivel 3, banca múltiple"
+captacion_estados,25,Banca múltiple (Captación) - Transaccionales Nivel 4 Número de cuentas,bm_trx_n4,Entero,8,No,"Cuentas transaccionales nivel 4, banca múltiple"
+captacion_estados,26,Banca múltiple (Captación) - Tarjetas de débito Número,bm_tarjetas_debito,Entero,8,No,Tarjetas de débito de banca múltiple
+credito_estados,9,Todos los sectores (Banca) - Tarjetas de crédito Número,ts_banca_tarjetas_credito,Entero,8,No,Tarjetas de crédito en banca
+credito_estados,10,Todos los sectores (Banca) - Personal Número de créditos,ts_banca_personal,Entero,7,No,Créditos personales en banca
+credito_estados,11,Todos los sectores (Banca) - Nómina Número de créditos,ts_banca_nomina,Entero,6,No,Créditos de nómina en banca
+credito_estados,12,Todos los sectores (Banca) - ABCD Número de créditos,ts_banca_abcd,Entero,6,No,Créditos ABCD (adquisición de bienes de consumo duradero) en banca
+credito_estados,13,Todos los sectores (Banca) - Grupal Número de créditos,ts_banca_grupal,Entero,6,No,Créditos grupales en banca
+credito_estados,14,Todos los sectores (Banca) - Hipotecario Número de créditos,ts_banca_hipotecario,Entero,6,No,Créditos hipotecarios en banca
+credito_estados,15,Todos los sectores (Banca) - Automotriz Número de créditos,ts_banca_automotriz,Entero,6,No,Créditos automotrices en banca
+credito_estados,16,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Tarjetas de crédito Número,eacp_tarjetas_credito,Entero,7,No,Tarjetas de crédito en EACP
+credito_estados,17,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Consumo Número de créditos,eacp_consumo,Entero,6,No,Créditos al consumo en EACP
+credito_estados,18,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Vivienda Número de créditos,eacp_vivienda,Entero,5,No,Créditos a la vivienda en EACP
+credito_estados,19,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Comercial Número de créditos,eacp_comercial,Entero,5,No,Créditos comerciales en EACP
+credito_estados,20,Todos los sectores (Total) - Total Número de créditos,total_creditos,Entero,8,No,"Total de créditos, todos los sectores"
+credito_estados,21,Banca múltiple (Crédito) - Tarjetas de crédito Número,bm_tarjetas_credito,Entero,8,No,Tarjetas de crédito de banca múltiple
+credito_estados,22,Banca múltiple (Crédito) - Personal Número de créditos,bm_personal,Entero,7,No,"Créditos personales, banca múltiple"
+credito_estados,23,Banca múltiple (Crédito) - Nómina Número de créditos,bm_nomina,Entero,6,No,"Créditos de nómina, banca múltiple"
+credito_estados,24,Banca múltiple (Crédito) - ABCD Número de créditos,bm_abcd,Entero,6,No,"Créditos ABCD, banca múltiple"
+credito_estados,25,Banca múltiple (Crédito) - Grupal Número de créditos,bm_grupal,Entero,6,No,"Créditos grupales, banca múltiple"
+credito_estados,26,Banca múltiple (Crédito) - Hipotecario Número de créditos,bm_hipotecario,Entero,6,No,"Créditos hipotecarios, banca múltiple"

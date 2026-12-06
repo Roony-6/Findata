@@ -1,0 +1,23 @@
+# .htaccess — FinData (raíz del proyecto)
+#
+# Objetivo de seguridad: que el navegador solo pueda abrir las páginas .php de la
+# raíz (index.php, explorador.php, metodologia.php, exportar.php, instalar.php) y
+# NO el código interno ni los datos (app/, config/, plantillas/, datos/, pruebas/).
+# Funciona aunque FinData viva dentro de una subcarpeta del servidor.
+
+# 1) No listar el contenido de las carpetas.
+Options -Indexes
+
+# 2) Bloquear por URL el acceso a las carpetas internas (Apache con mod_rewrite).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|plantillas|datos|pruebas)(/|$) - [F,L]
+</IfModule>
+
+# 3) Respaldo si no hay mod_rewrite: negar la descarga de archivos sensibles por
+#    extensión (datos, esquemas, documentación y configuraciones de subida).
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(sql|csv|md|jsonc?|ini|env)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

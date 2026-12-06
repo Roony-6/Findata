@@ -1,0 +1,55 @@
+tema,tabla,identificador,sector,etiqueta_sector,concepto,etiqueta,campo_csv
+infraestructura,infraestructura_estatal,ts_corresponsales,ts,Todos los sectores,corresponsales,Corresponsales,Todos los sectores (Infraestructura) - Corresponsales Número
+infraestructura,infraestructura_estatal,ts_sucursales,ts,Todos los sectores,sucursales,Sucursales,Todos los sectores (Infraestructura) - Sucursales Número
+infraestructura,infraestructura_estatal,ts_cajeros,ts,Todos los sectores,cajeros,Cajeros automáticos,Todos los sectores (Infraestructura) - Cajeros automáticos Número
+infraestructura,infraestructura_estatal,ts_tpv,ts,Todos los sectores,tpv,TPV,Todos los sectores (Infraestructura) - TPV Número
+infraestructura,infraestructura_estatal,ts_establecimientos_tpv,ts,Todos los sectores,establecimientos_tpv,Establecimientos con TPV,Todos los sectores (Infraestructura) - Establecimientos con TPV Número
+infraestructura,infraestructura_estatal,ts_cuentas_trx_celular,ts,Todos los sectores,cuentas_trx_celular,Cuentas con transacciones por celular,Todos los sectores (Infraestructura) - Cuentas que efectúan transacciones por celular Número
+infraestructura,infraestructura_estatal,ts_trx_cajeros,ts,Todos los sectores,trx_cajeros,Transacciones en cajeros,Todos los sectores (Transacciones) - Transacciones en cajeros automáticos Número
+infraestructura,infraestructura_estatal,ts_trx_tpv,ts,Todos los sectores,trx_tpv,Transacciones en TPV,Todos los sectores (Transacciones) - Transacciones en TPV Número
+infraestructura,infraestructura_estatal,bm_sucursales,bm,Banca múltiple,sucursales,Sucursales,Banca múltiple (Infraestructura) - Sucursales Número
+infraestructura,infraestructura_estatal,bm_cajeros,bm,Banca múltiple,cajeros,Cajeros automáticos,Banca múltiple (Infraestructura) - Cajeros automáticos Número
+infraestructura,infraestructura_estatal,bm_tpv,bm,Banca múltiple,tpv,TPV,Banca múltiple (Infraestructura) - TPV Número
+infraestructura,infraestructura_estatal,bm_establecimientos_tpv,bm,Banca múltiple,establecimientos_tpv,Establecimientos con TPV,Banca múltiple (Infraestructura) - Establecimientos con TPV Número
+infraestructura,infraestructura_estatal,bm_cuentas_trx_celular,bm,Banca múltiple,cuentas_trx_celular,Cuentas con transacciones por celular,Banca múltiple (Infraestructura) - Cuentas que efectúan transacciones por celular Número
+infraestructura,infraestructura_estatal,bm_trx_cajeros,bm,Banca múltiple,trx_cajeros,Transacciones en cajeros,Banca múltiple (Transacciones) - Transacciones en cajeros automáticos Número
+infraestructura,infraestructura_estatal,bm_trx_tpv,bm,Banca múltiple,trx_tpv,Transacciones en TPV,Banca múltiple (Transacciones) - Transacciones en TPV Número
+infraestructura,infraestructura_estatal,bd_sucursales,bd,Banca de desarrollo,sucursales,Sucursales,Banca de desarrollo (Infraestructura) - Sucursales Número
+infraestructura,infraestructura_estatal,bd_cajeros,bd,Banca de desarrollo,cajeros,Cajeros automáticos,Banca de desarrollo (Infraestructura) - Cajeros automáticos Número
+infraestructura,infraestructura_estatal,bd_tpv,bd,Banca de desarrollo,tpv,TPV,Banca de desarrollo (Infraestructura) - TPV Número
+captacion,captacion_estatal,ts_banca_ahorro,ts_banca,Todos los sectores (Banca),ahorro,Cuentas de ahorro,Todos los sectores (Banca) - Ahorro Número de cuentas
+captacion,captacion_estatal,ts_banca_plazo,ts_banca,Todos los sectores (Banca),plazo,Depósitos a plazo,Todos los sectores (Banca) - Depósitos a plazo Número de cuentas
+captacion,captacion_estatal,ts_banca_trx_n1,ts_banca,Todos los sectores (Banca),trx_n1,Transaccionales nivel 1,Todos los sectores (Banca) - Transaccionales Nivel 1 Número de cuentas
+captacion,captacion_estatal,ts_banca_trx_n2,ts_banca,Todos los sectores (Banca),trx_n2,Transaccionales nivel 2,Todos los sectores (Banca) - Transaccionales Nivel 2 Número de cuentas
+captacion,captacion_estatal,ts_banca_trx_n3,ts_banca,Todos los sectores (Banca),trx_n3,Transaccionales nivel 3,Todos los sectores (Banca) - Transaccionales Nivel 3 Número de cuentas
+captacion,captacion_estatal,ts_banca_trx_n4,ts_banca,Todos los sectores (Banca),trx_n4,Transaccionales nivel 4,Todos los sectores (Banca) - Transaccionales Nivel 4 Número de cuentas
+captacion,captacion_estatal,eacp_ahorro,eacp,EACP,ahorro,Cuentas de ahorro,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Ahorro Número de cuentas
+captacion,captacion_estatal,eacp_plazo,eacp,EACP,plazo,Depósitos a plazo,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Depósitos a plazo Número de cuentas
+captacion,captacion_estatal,eacp_vista,eacp,EACP,vista,Depósitos a la vista,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Depósitos a la vista Número de cuentas
+captacion,captacion_estatal,eacp_tarjetas_debito,eacp,EACP,tarjetas_debito,Tarjetas de débito,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Tarjetas de débito Número
+captacion,captacion_estatal,total_cuentas,total,Total,cuentas,Total de cuentas,Todos los sectores (Total) - Total Número de cuentas
+captacion,captacion_estatal,bm_ahorro,bm,Banca múltiple,ahorro,Cuentas de ahorro,Banca múltiple (Captación) - Ahorro Número de cuentas
+captacion,captacion_estatal,bm_plazo,bm,Banca múltiple,plazo,Depósitos a plazo,Banca múltiple (Captación) - Depósitos a plazo Número de cuentas
+captacion,captacion_estatal,bm_trx_n1,bm,Banca múltiple,trx_n1,Transaccionales nivel 1,Banca múltiple (Captación) - Transaccionales Nivel 1 Número de cuentas
+captacion,captacion_estatal,bm_trx_n2,bm,Banca múltiple,trx_n2,Transaccionales nivel 2,Banca múltiple (Captación) - Transaccionales Nivel 2 Número de cuentas
+captacion,captacion_estatal,bm_trx_n3,bm,Banca múltiple,trx_n3,Transaccionales nivel 3,Banca múltiple (Captación) - Transaccionales Nivel 3 Número de cuentas
+captacion,captacion_estatal,bm_trx_n4,bm,Banca múltiple,trx_n4,Transaccionales nivel 4,Banca múltiple (Captación) - Transaccionales Nivel 4 Número de cuentas
+captacion,captacion_estatal,bm_tarjetas_debito,bm,Banca múltiple,tarjetas_debito,Tarjetas de débito,Banca múltiple (Captación) - Tarjetas de débito Número
+credito,credito_estatal,ts_banca_tarjetas_credito,ts_banca,Todos los sectores (Banca),tarjetas_credito,Tarjetas de crédito,Todos los sectores (Banca) - Tarjetas de crédito Número
+credito,credito_estatal,ts_banca_personal,ts_banca,Todos los sectores (Banca),personal,Crédito personal,Todos los sectores (Banca) - Personal Número de créditos
+credito,credito_estatal,ts_banca_nomina,ts_banca,Todos los sectores (Banca),nomina,Crédito de nómina,Todos los sectores (Banca) - Nómina Número de créditos
+credito,credito_estatal,ts_banca_abcd,ts_banca,Todos los sectores (Banca),abcd,Crédito ABCD,Todos los sectores (Banca) - ABCD Número de créditos
+credito,credito_estatal,ts_banca_grupal,ts_banca,Todos los sectores (Banca),grupal,Crédito grupal,Todos los sectores (Banca) - Grupal Número de créditos
+credito,credito_estatal,ts_banca_hipotecario,ts_banca,Todos los sectores (Banca),hipotecario,Crédito hipotecario,Todos los sectores (Banca) - Hipotecario Número de créditos
+credito,credito_estatal,ts_banca_automotriz,ts_banca,Todos los sectores (Banca),automotriz,Crédito automotriz,Todos los sectores (Banca) - Automotriz Número de créditos
+credito,credito_estatal,eacp_tarjetas_credito,eacp,EACP,tarjetas_credito,Tarjetas de crédito,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Tarjetas de crédito Número
+credito,credito_estatal,eacp_consumo,eacp,EACP,consumo,Crédito al consumo,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Consumo Número de créditos
+credito,credito_estatal,eacp_vivienda,eacp,EACP,vivienda,Crédito a la vivienda,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Vivienda Número de créditos
+credito,credito_estatal,eacp_comercial,eacp,EACP,comercial,Crédito comercial,Todos los sectores (Entidades de Ahorro y Crédito Popular (EACP)) - Comercial Número de créditos
+credito,credito_estatal,total_creditos,total,Total,creditos,Total de créditos,Todos los sectores (Total) - Total Número de créditos
+credito,credito_estatal,bm_tarjetas_credito,bm,Banca múltiple,tarjetas_credito,Tarjetas de crédito,Banca múltiple (Crédito) - Tarjetas de crédito Número
+credito,credito_estatal,bm_personal,bm,Banca múltiple,personal,Crédito personal,Banca múltiple (Crédito) - Personal Número de créditos
+credito,credito_estatal,bm_nomina,bm,Banca múltiple,nomina,Crédito de nómina,Banca múltiple (Crédito) - Nómina Número de créditos
+credito,credito_estatal,bm_abcd,bm,Banca múltiple,abcd,Crédito ABCD,Banca múltiple (Crédito) - ABCD Número de créditos
+credito,credito_estatal,bm_grupal,bm,Banca múltiple,grupal,Crédito grupal,Banca múltiple (Crédito) - Grupal Número de créditos
+credito,credito_estatal,bm_hipotecario,bm,Banca múltiple,hipotecario,Crédito hipotecario,Banca múltiple (Crédito) - Hipotecario Número de créditos
