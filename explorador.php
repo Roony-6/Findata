@@ -1,9 +1,9 @@
 <?php
 /**
- * explorador.php — Página del Explorador de FinData.
- * En la Fase 4 usará ExploradorControlador; por ahora solo muestra la plantilla.
+ * explorador.php — Página de Explorador de FinData.
+ * Carga el arranque, crea su controlador y le pide mostrar la página.
  */
 require __DIR__ . '/app/nucleo/arranque.php';
 
-$vista = new Vista();
-$vista->mostrar('explorador', array('titulo' => 'Explorador', 'activo' => 'explorador'));
+$controlador = new ExploradorControlador();
+$controlador->mostrar();

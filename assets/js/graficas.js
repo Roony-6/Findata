@@ -56,7 +56,8 @@
           legend: { display: datos.series.length > 1 },
           tooltip: { callbacks: { label: function (c) {
             var v = horizontal ? c.parsed.x : c.parsed.y;
-            return c.dataset.label + ': ' + (v == null ? 's/d' : fmt.format(v));
+            var suf = (datos.unidad === '%') ? ' %' : '';
+            return c.dataset.label + ': ' + (v == null ? 's/d' : fmt.format(v) + suf);
           } } }
         },
         scales: scales

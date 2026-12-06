@@ -49,7 +49,7 @@ function leerCsv($ruta) {
         throw new RuntimeException('No se pudo abrir: ' . $ruta);
     }
     $filas = array();
-    while (($fila = fgetcsv($manejador, 0, ',')) !== false) {
+    while (($fila = fgetcsv($manejador, 0, ',', '"', '')) !== false) {
         $filas[] = $fila;
     }
     fclose($manejador);

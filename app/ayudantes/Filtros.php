@@ -2,8 +2,7 @@
 /**
  * Filtros.php — Valida la entrada ($_GET) contra listas blancas y aplica
  * valores por defecto. Regla de seguridad: ningún nombre de columna sale de
- * $_GET directo; solo de estas listas blancas.
- * (En la Fase 4 se amplía con los filtros del Explorador.)
+ * $_GET directo; solo de estas listas blancas o del catálogo.
  */
 class Filtros {
 
@@ -37,6 +36,11 @@ class Filtros {
         );
     }
 
+    /** Las 6 regiones de la CNBV (catálogo, sección 6.3). */
+    public static function regiones() {
+        return array('Occidente y Bajío', 'Sur', 'Noroeste', 'Centro Sur y Oriente', 'Noreste', 'Ciudad de México');
+    }
+
     /** Valida y normaliza los filtros de la página de Inicio (F1). */
     public static function f1(array $get) {
         $desde = self::anio(isset($get['desde']) ? $get['desde'] : null, self::ANIO_MIN);
@@ -55,6 +59,50 @@ class Filtros {
         if (!isset($captcred[$g3])) { $g3 = 'capt_banca_total'; }
 
         return array('desde' => $desde, 'hasta' => $hasta, 'trimestre' => $trim, 'g2' => $g2, 'g3' => $g3);
+    }
+
+    /** Valida y normaliza los filtros del Explorador (F2, F3, F4, métrica, orden). */
+    public static function explorador(array $get) {
+        // F4: tema (dimensión temática).
+        $tema = isset($get['tema']) ? $get['tema'] : 'infraestructura';
+        if (!in_array($tema, array('infraestructura', 'captacion', 'credito'), true)) { $tema = 'infraestructura'; }
+
+        // F2: región.
+        $region = isset($get['region']) ? $get['region'] : 'Todas';
+        if ($region !== 'Todas' && !in_array($region, self::regiones(), true)) { $region = 'Todas'; }
+
+        // Métrica: debe pertenecer al tema (lista blanca del catálogo).
+        $metrica = isset($get['metrica']) ? $get['metrica'] : '';
+        if (!CatalogoMetricas::existe($tema, $metrica)) { $metrica = self::metricaDefecto($tema); }
+
+        // F3: entidades (claves) válidas dentro de la región elegida.
+        $claves = array();
+        if (isset($get['entidades']) && is_array($get['entidades'])) {
+            $validas = Entidad::clavesPorRegion($region);
+            foreach ($get['entidades'] as $c) {
+                if (ctype_digit((string) $c) && in_array((int) $c, $validas, true)) {
+                    $claves[] = (int) $c;
+                }
+            }
+        }
+        // $claves vacío = todas las de la región (así lo interpreta la consulta).
+
+        // Orden de la tabla T1 (lista blanca de columnas).
+        $columnas = array('clave_estado', 'estado', 'region', 'poblacion_adulta', 'valor', 'tasa');
+        $orden = isset($get['orden']) ? $get['orden'] : 'tasa';
+        if (!in_array($orden, $columnas, true)) { $orden = 'tasa'; }
+        $dir = isset($get['dir']) ? strtolower($get['dir']) : 'desc';
+        if (!in_array($dir, array('asc', 'desc'), true)) { $dir = 'desc'; }
+
+        return array('tema' => $tema, 'region' => $region, 'metrica' => $metrica,
+                     'claves' => $claves, 'orden' => $orden, 'dir' => $dir);
+    }
+
+    /** Métrica por defecto de cada tema. */
+    public static function metricaDefecto($tema) {
+        if ($tema === 'infraestructura') { return 'ts_sucursales'; }
+        $ids = CatalogoMetricas::idsDe($tema);
+        return !empty($ids) ? $ids[0] : '';
     }
 
     /** Un año válido entre 2010 y 2026, o el valor por defecto. */

@@ -16,9 +16,9 @@ class LectorCsv {
         if ($manejador === false) {
             throw new RuntimeException('No se pudo abrir el CSV: ' . $ruta);
         }
-        $encabezado = fgetcsv($manejador, 0, ',');
+        $encabezado = fgetcsv($manejador, 0, ',', '"', '');
         if ($encabezado !== false) {
-            while (($fila = fgetcsv($manejador, 0, ',')) !== false) {
+            while (($fila = fgetcsv($manejador, 0, ',', '"', '')) !== false) {
                 // array_combine une encabezados con valores: ['campo' => 'valor'].
                 if (count($fila) === count($encabezado)) {
                     $filas[] = array_combine($encabezado, $fila);

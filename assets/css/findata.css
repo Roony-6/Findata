@@ -215,3 +215,37 @@ body {
 @media (max-width: 800px) {
   .tablero { grid-template-columns: 1fr; grid-template-areas: "g2" "g3" "g4"; }
 }
+
+/* ============================================================
+   Explorador (Fase 4)
+   ============================================================ */
+
+/* Tema del curso: flexbox para las pestañas de tema (F4). */
+.pestanas { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid #e2eaf2; margin-bottom: 18px; }
+.pestana { padding: 10px 16px; text-decoration: none; color: var(--secundario); border-radius: 8px 8px 0 0; }
+.pestana:hover { background: var(--superficie); }
+.pestana--activa { background: var(--secundario); color: var(--blanco); font-weight: 700; }
+
+/* Panel de filtros */
+.filtros summary { cursor: pointer; font-weight: 700; color: var(--primario); margin-bottom: 10px; }
+.filtros__acciones { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.enlace-limpiar { color: var(--secundario); }
+
+/* F3: casillas de entidades agrupadas por región */
+.entidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+.entidades__grupo { border: 1px solid #e2eaf2; border-radius: 8px; padding: 8px 12px; }
+.entidades__grupo legend { color: var(--primario); font-weight: 700; padding: 0 6px; }
+.entidades__item { display: flex; align-items: center; gap: 6px; font-size: .9rem; padding: 2px 0; }
+
+/* Secciones, gráficas y tablas del explorador */
+.seccion__titulo { color: var(--primario); margin: 24px 0 8px; }
+.tablero-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 8px; }
+.tabla--chica { max-width: 480px; }
+.tabla-scroll { overflow-x: auto; }
+/* Tema del curso: selector de hijo/atributo — enlaces de orden en encabezados. */
+.tabla th a { color: var(--blanco); text-decoration: none; }
+.tabla th a:hover { text-decoration: underline; }
+
+@media (max-width: 800px) {
+  .tablero-dos { grid-template-columns: 1fr; }
+}
