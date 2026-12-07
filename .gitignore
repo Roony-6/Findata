@@ -1,5 +1,10 @@
 # === FinData: qué NO se sube a Git / GitHub ===
 
+# Notas internas del proyecto (se quedan en local, no se publican).
+/CLAUDE.md
+/PROMPT_CLAUDE_CODE.md
+.claude/
+
 # Credenciales reales de la base de datos. Cada quien crea su propio config.php
 # a partir de config/config.ejemplo.php. NUNCA debe llegar a GitHub.
 /config/config.php
