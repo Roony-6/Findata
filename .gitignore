@@ -1,11 +1,11 @@
 # === FinData: qué NO se sube a Git / GitHub ===
 
-# Credenciales reales de la base de datos (cada quien crea su propio config.php
-# a partir de config/config.ejemplo.php). NUNCA debe llegar a GitHub.
-config/config.php
+# Credenciales reales de la base de datos. Cada quien crea su propio config.php
+# a partir de config/config.ejemplo.php. NUNCA debe llegar a GitHub.
+/config/config.php
 
-# Resultados de las pruebas (se regeneran al correr pruebas_funcionalidad.php)
-pruebas/resultados.txt
+# Resultados de las pruebas (se regeneran al correr pruebas_funcionalidad.php).
+/pruebas/resultados.txt
 
 # Configuraciones de subida FTP/SFTP con contraseñas, por si alguna vez se crean
 # DENTRO de findata/. Así no se filtran al repositorio compartido.
@@ -15,8 +15,19 @@ sftp.json
 sync_config.json
 sync_config.jsonc
 
-# Archivos del sistema / editores
+# Editores / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Temporales y registros
 *.log
-*.swp
+*.bak
+*.tmp
