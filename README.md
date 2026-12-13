@@ -133,8 +133,11 @@ Documento completo del proyecto: [`docs/FinData_TerceraEntrega.pdf`](docs/FinDat
 
 ## Equipo
 
-Proyecto académico del **Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM)**,
-Licenciatura en Ciencia de Datos, unidad de aprendizaje *Desarrollo de Aplicaciones Web*, grupo **4AV1**.
+Proyecto académico
+
+**Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM)**
+
+Inidad de aprendizaje: *Desarrollo de Aplicaciones Web*.
 
 - Domínguez Chimal Alan Eduardo
 - González Miranda Joseline L.
