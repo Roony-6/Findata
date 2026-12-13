@@ -1,14 +1,16 @@
 <?php
 /**
- * CatalogoMetricas.php — Lee datos/apoyo/catalogo_metricas.csv y lo usa como
- * LISTA BLANCA de métricas estatales (tema, tabla, columna, sector, concepto...).
- * Garantiza que ningún nombre de tabla/columna salga de $_GET directo.
+ * CatalogoMetricas.php — Catálogo de métricas estatales (lista blanca).
+ *
+ * Lee datos/apoyo/catalogo_metricas.csv, que relaciona cada métrica con su tema,
+ * tabla, columna, sector y etiqueta. Al ser la única fuente de nombres de tabla
+ * y columna, impide que esos nombres provengan directamente de $_GET.
  */
 class CatalogoMetricas {
 
     private static $filas = null;
 
-    /** Carga (una sola vez) el catálogo desde el CSV. */
+    /** Carga el catálogo desde el CSV una sola vez por petición. */
     private static function cargar() {
         if (self::$filas === null) {
             self::$filas = LectorCsv::leer(RUTA_BASE . '/datos/apoyo/catalogo_metricas.csv');
@@ -16,7 +18,7 @@ class CatalogoMetricas {
         return self::$filas;
     }
 
-    /** Nombre de la tabla de base de datos para un tema. */
+    /** Nombre de la tabla de base de datos que corresponde a un tema. */
     public static function tablaDe($tema) {
         $mapa = array(
             'infraestructura' => 'infraestructura_estatal',
@@ -42,13 +44,13 @@ class CatalogoMetricas {
         return $out;
     }
 
-    /** ¿El identificador pertenece al tema? (validación de lista blanca). */
+    /** Indica si un identificador pertenece al tema (validación de lista blanca). */
     public static function existe($tema, $id) {
         if ($id === '' || $id === null) { return false; }
         return in_array($id, self::idsDe($tema), true);
     }
 
-    /** Fila completa de una métrica por su identificador (o null). */
+    /** Fila completa de una métrica por su identificador, o null si no existe. */
     public static function info($id) {
         foreach (self::cargar() as $r) {
             if ($r['identificador'] === $id) { return $r; }
@@ -56,7 +58,7 @@ class CatalogoMetricas {
         return null;
     }
 
-    /** Opciones para el <select>, agrupadas por sector: [etiqueta_sector => [id => etiqueta]]. */
+    /** Opciones del <select> agrupadas por sector: [etiqueta_sector => [id => etiqueta]]. */
     public static function opcionesPorTema($tema) {
         $grupos = array();
         foreach (self::porTema($tema) as $r) {

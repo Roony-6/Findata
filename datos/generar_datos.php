@@ -1,15 +1,12 @@
 <?php
 /**
- * generar_datos.php — FinData
- * Lee los 4 CSV, los valida (V1 a V9) y, solo si todo pasa, escribe
- * datos/sql/datos.sql con un INSERT por fila.
+ * generar_datos.php — Genera datos/sql/datos.sql a partir de los 4 CSV.
  *
- * Uso:   php datos/generar_datos.php     (terminal)
- *        o abrirlo en el navegador en modo 'desarrollo'.
- * No necesita base de datos: solo lee CSV y escribe un archivo .sql.
+ * Lee los CSV, aplica las validaciones V1 a V9 y, solo si todas pasan, escribe
+ * el SQL con un INSERT por fila. No necesita base de datos.
  *
- * Temas del curso: fopen/fgetcsv/fclose (lectura de CSV) y file_put_contents
- * (escritura de datos.sql).
+ * Uso: php datos/generar_datos.php (también funciona en el navegador en modo
+ * desarrollo). Lectura con fopen/fgetcsv/fclose; escritura con file_put_contents.
  */
 
 // --------------------------------------------------------------------------

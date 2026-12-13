@@ -1,9 +1,9 @@
 /* ============================================================
    findata.css — Hoja de estilos única de FinData.
-   Los comentarios "Tema del curso" marcan los conceptos de CSS.
+   Variables de color, layout con grid y flexbox, y diseño adaptable.
    ============================================================ */
 
-/* Tema del curso: variables CSS con la paleta (tabla 11.1 del diseño). */
+/* variables CSS con la paleta (tabla 11.1 del diseño). */
 :root {
   --primario:   #0B2D5B;
   --secundario: #1E6BB8;
@@ -26,8 +26,8 @@ body {
   line-height: 1.5;
 }
 
-/* Tema del curso: position: sticky fija el encabezado al hacer scroll.
-   Tema del curso: flexbox para alinear la marca y el menú. */
+/* position: sticky fija el encabezado al hacer scroll.
+   flexbox para alinear la marca y el menú. */
 .encabezado {
   position: sticky;
   top: 0;
@@ -51,7 +51,7 @@ body {
 .marca__fin  { color: var(--blanco); }
 .marca__data { color: var(--acento); }
 
-/* Tema del curso: flexbox para la lista del menú. */
+/* flexbox para la lista del menú. */
 .menu { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .menu__enlace {
   display: block;
@@ -61,11 +61,11 @@ body {
   border-radius: var(--radio);
   position: relative;
 }
-/* Tema del curso: pseudoclases :hover y :focus-visible. */
+/* pseudoclases :hover y :focus-visible. */
 .menu__enlace:hover { background: rgba(255, 255, 255, .12); }
 .menu__enlace:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 
-/* Tema del curso: selector de atributo [aria-current] + pseudoelemento ::after
+/* selector de atributo [aria-current] + pseudoelemento ::after
    para subrayar en cian la página activa. */
 .menu__enlace[aria-current="page"]::after {
   content: "";
@@ -126,7 +126,7 @@ body {
 }
 
 /* ----- Inicio: tarjetas KPI (G1) ----- */
-/* Tema del curso: grid para la fila de indicadores. */
+/* grid para la fila de indicadores. */
 .kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -140,7 +140,7 @@ body {
   padding: 16px 16px 16px 22px;
   overflow: hidden;
 }
-/* Tema del curso: pseudoelemento ::before como marca lateral del KPI. */
+/* pseudoelemento ::before como marca lateral del KPI. */
 .kpi::before {
   content: "";
   position: absolute;
@@ -173,7 +173,7 @@ body {
 .campo__select:focus-visible { outline: 2px solid var(--secundario); outline-offset: 1px; }
 
 /* ----- Tablero de gráficas (G2, G3, G4) ----- */
-/* Tema del curso: grid con grid-template-areas para el dashboard. */
+/* grid con grid-template-areas para el dashboard. */
 .tablero {
   display: grid;
   gap: 18px;
@@ -203,10 +203,10 @@ body {
 .tabla { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .9rem; }
 .tabla th { background: var(--primario); color: var(--blanco); text-align: left; padding: 8px; }
 .tabla td { padding: 8px; border-bottom: 1px solid #e2eaf2; }
-/* Tema del curso: pseudoclase :nth-child(even) para filas alternas. */
+/* pseudoclase :nth-child(even) para filas alternas. */
 .tabla tbody tr:nth-child(even) { background: var(--superficie); }
 
-/* Tema del curso: media query para pantallas angostas (celular). */
+/* media query para pantallas angostas (celular). */
 @media (max-width: 640px) {
   .encabezado__contenido { flex-direction: column; align-items: flex-start; }
   .menu { width: 100%; }
@@ -217,10 +217,10 @@ body {
 }
 
 /* ============================================================
-   Explorador (Fase 4)
+   Explorador
    ============================================================ */
 
-/* Tema del curso: flexbox para las pestañas de tema (F4). */
+/* flexbox para las pestañas de tema (F4). */
 .pestanas { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid #e2eaf2; margin-bottom: 18px; }
 .pestana { padding: 10px 16px; text-decoration: none; color: var(--secundario); border-radius: 8px 8px 0 0; }
 .pestana:hover { background: var(--superficie); }
@@ -242,7 +242,7 @@ body {
 .tablero-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 8px; }
 .tabla--chica { max-width: 480px; }
 .tabla-scroll { overflow-x: auto; }
-/* Tema del curso: selector de hijo/atributo — enlaces de orden en encabezados. */
+/* selector de hijo/atributo — enlaces de orden en encabezados. */
 .tabla th a { color: var(--blanco); text-decoration: none; }
 .tabla th a:hover { text-decoration: underline; }
 
@@ -254,7 +254,7 @@ body {
    Metodología (Fase 5)
    ============================================================ */
 .metodologia { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: start; }
-/* Tema del curso: position: sticky para el índice de contenido. */
+/* position: sticky para el índice de contenido. */
 .indice { position: sticky; top: 76px; background: var(--superficie); border-radius: var(--radio); padding: 14px 16px; }
 .indice h2 { margin: 0 0 8px; font-size: 1rem; color: var(--primario); }
 .indice a { display: block; padding: 4px 0; color: var(--secundario); text-decoration: none; }

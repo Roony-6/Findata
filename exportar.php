@@ -1,7 +1,9 @@
 <?php
 /**
- * exportar.php — Descarga en CSV de la consulta actual del Explorador.
- * Usa los mismos filtros (GET) y escribe con fputcsv hacia php://output.
+ * exportar.php — Punto de entrada para la descarga en CSV del Explorador.
+ *
+ * Reutiliza los mismos filtros (GET) y delega en ExploradorControlador::exportar(),
+ * que escribe el CSV con fputcsv hacia php://output.
  */
 require __DIR__ . '/app/nucleo/arranque.php';
 

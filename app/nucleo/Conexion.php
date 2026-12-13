@@ -1,16 +1,26 @@
 <?php
 /**
- * Conexion.php — Conexión única a MariaDB con PDO (patrón singleton).
- * La usan los modelos para consultar. Usa utf8mb4 y activa las excepciones.
+ * Conexion.php — Conexión única a la base de datos (MariaDB/MySQL) con PDO.
+ *
+ * Patrón singleton: toda la aplicación comparte una sola conexión durante la
+ * petición, creada la primera vez que se solicita. Los datos de acceso provienen
+ * de config/config.php. La usan los modelos para ejecutar sus consultas.
  */
 class Conexion {
-    // Instancia única de PDO que se comparte en toda la petición.
+    /** @var PDO|null Conexión compartida; null hasta la primera llamada. */
     private static $pdo = null;
 
-    // Constructor privado: nadie crea objetos Conexion directamente.
+    /** Constructor privado: la clase se usa de forma estática, no se instancia. */
     private function __construct() {}
 
-    /** Devuelve la conexión PDO, creándola la primera vez. */
+    /**
+     * Devuelve la conexión PDO y la crea la primera vez que se invoca.
+     *
+     * Se configura con utf8mb4, errores como excepciones, resultados como
+     * arreglos asociativos y consultas preparadas reales (sin emulación).
+     *
+     * @return PDO
+     */
     public static function obtener() {
         if (self::$pdo === null) {
             $dsn = 'mysql:host=' . configuracion('host')

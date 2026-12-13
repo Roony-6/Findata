@@ -1,8 +1,15 @@
 <?php
-/* grafica.php — Dibuja una gráfica (con JS) y su tabla de datos (sin JS).
-   Espera: $grafica = ['id'=>, 'titulo'=>, 'eje'=>, 'datos'=>[tipo,etiquetas,series,unidad,decimales]].
-   El <canvas data-grafica='JSON'> lo lee assets/js/graficas.js; el <details>
-   muestra los mismos datos en tabla para que funcione sin JavaScript. */
+/*
+ * grafica.php — Renderiza una gráfica junto con su tabla de datos de respaldo.
+ *
+ * Imprime un <canvas data-grafica='JSON'> que dibuja assets/js/graficas.js y, en un
+ * <details>, los mismos datos en una tabla, de modo que la información siga disponible
+ * aunque el navegador no ejecute JavaScript.
+ *
+ * Variable esperada:
+ *   $grafica = ['id' => string, 'titulo' => string, 'eje' => string,
+ *               'datos' => ['tipo', 'etiquetas', 'series', 'unidad', 'decimales']]
+ */
 $datos = $grafica['datos'];
 $eje   = isset($grafica['eje']) ? $grafica['eje'] : 'Periodo';
 $dec   = isset($datos['decimales']) ? $datos['decimales'] : 0;

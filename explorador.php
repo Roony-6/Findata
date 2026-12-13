@@ -1,7 +1,8 @@
 <?php
 /**
- * explorador.php — Página de Explorador de FinData.
- * Carga el arranque, crea su controlador y le pide mostrar la página.
+ * explorador.php — Página de entrada del Explorador.
+ *
+ * Patrón MVC: incluye el arranque, crea el controlador y delega en él.
  */
 require __DIR__ . '/app/nucleo/arranque.php';
 

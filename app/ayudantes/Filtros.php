@@ -1,15 +1,17 @@
 <?php
 /**
- * Filtros.php — Valida la entrada ($_GET) contra listas blancas y aplica
- * valores por defecto. Regla de seguridad: ningún nombre de columna sale de
- * $_GET directo; solo de estas listas blancas o del catálogo.
+ * Filtros.php — Valida y normaliza la entrada ($_GET) contra listas blancas.
+ *
+ * Es la capa de seguridad de la entrada: aplica valores por defecto y garantiza
+ * que ningún nombre de tabla o columna provenga directamente de $_GET, sino solo
+ * de estas listas blancas o del catálogo de métricas.
  */
 class Filtros {
 
     const ANIO_MIN = 2010;
     const ANIO_MAX = 2026;
 
-    /** Lista blanca: indicadores de infraestructura de la serie nacional (G2). */
+    /** Lista blanca de indicadores de infraestructura de la serie nacional (gráfica G2). */
     public static function indicadoresInfra() {
         return array(
             'sucursales'            => 'Sucursales',
@@ -23,7 +25,7 @@ class Filtros {
         );
     }
 
-    /** Lista blanca: indicadores de captación/crédito de la serie nacional (G3). */
+    /** Lista blanca de indicadores de captación/crédito de la serie nacional (gráfica G3). */
     public static function indicadoresCaptCred() {
         return array(
             'capt_banca_ahorro'      => 'Captación — Ahorro',
@@ -36,16 +38,19 @@ class Filtros {
         );
     }
 
-    /** Las 6 regiones de la CNBV (catálogo, sección 6.3). */
+    /** Las 6 regiones del catálogo de la CNBV. */
     public static function regiones() {
         return array('Occidente y Bajío', 'Sur', 'Noroeste', 'Centro Sur y Oriente', 'Noreste', 'Ciudad de México');
     }
 
-    /** Valida y normaliza los filtros de la página de Inicio (F1). */
+    /**
+     * Valida los filtros de la página de Inicio (F1): rango de años, trimestre e
+     * indicadores de las gráficas G2 y G3. Devuelve siempre valores seguros.
+     */
     public static function f1(array $get) {
         $desde = self::anio(isset($get['desde']) ? $get['desde'] : null, self::ANIO_MIN);
         $hasta = self::anio(isset($get['hasta']) ? $get['hasta'] : null, self::ANIO_MAX);
-        if ($desde > $hasta) { $tmp = $desde; $desde = $hasta; $hasta = $tmp; } // se corrigen
+        if ($desde > $hasta) { $tmp = $desde; $desde = $hasta; $hasta = $tmp; } // años invertidos: se corrigen
 
         $trim = isset($get['trimestre']) ? $get['trimestre'] : 'Todos';
         if (!in_array($trim, array('Todos', '1T', '2T', '3T', '4T'), true)) { $trim = 'Todos'; }
@@ -61,13 +66,16 @@ class Filtros {
         return array('desde' => $desde, 'hasta' => $hasta, 'trimestre' => $trim, 'g2' => $g2, 'g3' => $g3);
     }
 
-    /** Valida y normaliza los filtros del Explorador (F2, F3, F4, métrica, orden). */
+    /**
+     * Valida los filtros del Explorador: tema, región, entidades, métrica y orden
+     * de la tabla. La métrica se valida contra el catálogo del tema elegido.
+     */
     public static function explorador(array $get) {
-        // F4: tema (dimensión temática).
+        // Tema (dimensión temática).
         $tema = isset($get['tema']) ? $get['tema'] : 'infraestructura';
         if (!in_array($tema, array('infraestructura', 'captacion', 'credito'), true)) { $tema = 'infraestructura'; }
 
-        // F2: región.
+        // Región.
         $region = isset($get['region']) ? $get['region'] : 'Todas';
         if ($region !== 'Todas' && !in_array($region, self::regiones(), true)) { $region = 'Todas'; }
 
@@ -75,7 +83,7 @@ class Filtros {
         $metrica = isset($get['metrica']) ? $get['metrica'] : '';
         if (!CatalogoMetricas::existe($tema, $metrica)) { $metrica = self::metricaDefecto($tema); }
 
-        // F3: entidades (claves) válidas dentro de la región elegida.
+        // Entidades: solo se aceptan claves válidas dentro de la región elegida.
         $claves = array();
         if (isset($get['entidades']) && is_array($get['entidades'])) {
             $validas = Entidad::clavesPorRegion($region);
@@ -85,9 +93,9 @@ class Filtros {
                 }
             }
         }
-        // $claves vacío = todas las de la región (así lo interpreta la consulta).
+        // Sin selección = todas las de la región (así lo interpreta la consulta).
 
-        // Orden de la tabla T1 (lista blanca de columnas).
+        // Orden de la tabla T1: columna de la lista blanca y dirección asc/desc.
         $columnas = array('clave_estado', 'estado', 'region', 'poblacion_adulta', 'valor', 'tasa');
         $orden = isset($get['orden']) ? $get['orden'] : 'tasa';
         if (!in_array($orden, $columnas, true)) { $orden = 'tasa'; }
@@ -98,14 +106,14 @@ class Filtros {
                      'claves' => $claves, 'orden' => $orden, 'dir' => $dir);
     }
 
-    /** Métrica por defecto de cada tema. */
+    /** Métrica mostrada por defecto en cada tema. */
     public static function metricaDefecto($tema) {
         if ($tema === 'infraestructura') { return 'ts_sucursales'; }
         $ids = CatalogoMetricas::idsDe($tema);
         return !empty($ids) ? $ids[0] : '';
     }
 
-    /** Un año válido entre 2010 y 2026, o el valor por defecto. */
+    /** Devuelve un año válido entre ANIO_MIN y ANIO_MAX, o el valor por defecto. */
     private static function anio($valor, $defecto) {
         if ($valor === null || !ctype_digit((string) $valor)) { return $defecto; }
         $n = (int) $valor;

@@ -1,4 +1,4 @@
-<?php /* cabecera.php — <head> del documento y apertura del cuerpo + navegación. */ ?>
+<?php /* cabecera.php — <head> del documento, apertura del cuerpo e inclusión del menú. */ ?>
 <!doctype html>
 <html lang="es">
 <head>

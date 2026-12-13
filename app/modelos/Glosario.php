@@ -1,7 +1,8 @@
 <?php
 /**
- * Glosario.php — Lee datos/apoyo/glosario.csv (términos y definiciones).
- * La usa MetodologiaControlador.
+ * Glosario.php — Glosario de términos financieros.
+ *
+ * Lee datos/apoyo/glosario.csv (términos y definiciones). La usa MetodologiaControlador.
  */
 class Glosario {
 

@@ -1,4 +1,4 @@
-<?php /* inicio.php — Página de Inicio (dashboard). Fase 3: KPIs, F1 y gráficas. */ ?>
+<?php /* inicio.php — Contenido de Inicio (dashboard): KPIs (G1), filtro de periodo (F1) y gráficas G2–G4. */ ?>
 <h1 class="pagina__titulo">Inclusión financiera en México</h1>
 <p class="pagina__intro">Datos públicos de la CNBV · corte marzo 2026 (202603).</p>
 
@@ -41,6 +41,6 @@
 
 <p><a class="boton" href="explorador.php">Abrir explorador</a></p>
 
-<!-- Chart.js local + nuestro JS mínimo (única parte con JavaScript) -->
+<!-- Chart.js local y el JS propio (la única parte con JavaScript) -->
 <script src="assets/js/vendor/chart.umd.min.js"></script>
 <script src="assets/js/graficas.js"></script>

@@ -1,7 +1,9 @@
 <?php
-/* metodologia.php — Página de Metodología (Fase 5).
-   Índice lateral fijo (sticky) + ficha técnica, estructura de los CSV,
-   buscador del diccionario (GET), notas de nulos y glosario. */
+/*
+ * metodologia.php — Contenido de la página de Metodología.
+ * Índice lateral fijo, ficha técnica, estructura de los CSV, buscador del
+ * diccionario (GET), notas de tratamiento de nulos y glosario.
+ */
 
 // Etiquetas amables para el filtro de tabla del diccionario.
 $nombreTabla = array(
@@ -16,7 +18,7 @@ $nombreTabla = array(
 <p class="pagina__intro">De dónde vienen los datos y qué significa cada campo.</p>
 
 <div class="metodologia">
-    <!-- Índice "Contenido" fijo (Tema del curso: position: sticky) -->
+    <!-- Índice "Contenido" fijo con position: sticky -->
     <aside class="indice">
         <h2>Contenido</h2>
         <a href="#ficha">Ficha técnica</a>
@@ -112,7 +114,7 @@ $nombreTabla = array(
                 <ul>
                     <li><strong>Formato decimal:</strong> algunas columnas se guardan con ".0" (p. ej. 498389.0) pero son enteras. En TPV, 20104T y 20111T traen residuos de punto flotante que se redondean al entero al cargar.</li>
                     <li><strong>Nulos:</strong> indican que la variable aún no se reportaba en ese trimestre. Se conservan como nulos y las gráficas inician cada serie en su primer trimestre con dato (no unen la línea sobre el hueco).</li>
-                    <li><strong>Totales:</strong> "Captación Banca - Total" equivale a Ahorro + Plazo en el CSV; "Crédito Banca - Total" conserva solo 3 de sus componentes.</li>
+                    <li><strong>Totales:</strong> "Captación Banca - Total" corresponde a la columna 'Total' del Excel, que incluye tipos de cuenta no seleccionados para el CSV; por eso no equivale a Ahorro + Plazo. "Crédito Banca - Total" conserva solo 3 de sus componentes.</li>
                     <li><strong>Corresponsales:</strong> la hoja original advierte ajustes metodológicos en diciembre 2020, marzo 2024 y de marzo a septiembre de 2025.</li>
                     <li><strong>Cobertura:</strong> los trimestres 1T y 4T tienen 16 registros; 2T y 3T, 15 (la serie inicia en 4T de 2010 y termina en 1T de 2026).</li>
                 </ul>

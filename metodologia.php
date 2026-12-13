@@ -1,7 +1,8 @@
 <?php
 /**
- * metodologia.php — Página de Metodología de FinData.
- * Carga el arranque, crea su controlador y le pide mostrar la página.
+ * metodologia.php — Página de entrada de Metodología.
+ *
+ * Patrón MVC: incluye el arranque, crea el controlador y delega en él.
  */
 require __DIR__ . '/app/nucleo/arranque.php';
 

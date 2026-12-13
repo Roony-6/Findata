@@ -1,8 +1,10 @@
 <?php
-/* explorador.php — Página de Explorador (Fase 4).
-   Pestañas de tema (F4), panel de filtros (F2, F3, métrica), resúmenes,
-   G5, G6, tabla T1 ordenable y descarga CSV. Todo funciona sin JavaScript
-   salvo el dibujo de las gráficas. */
+/*
+ * explorador.php — Contenido de la página de Explorador.
+ * Pestañas de tema (F4), panel de filtros (F2, F3 y métrica), tarjetas de resumen,
+ * gráficas G5 y G6, tabla T1 ordenable y descarga CSV. Todo funciona sin JavaScript,
+ * salvo el dibujo de las gráficas.
+ */
 
 // Agrupar las entidades por región para las casillas de F3.
 $porReg = array();
@@ -151,6 +153,6 @@ foreach ($entidades as $en) { $porReg[$en['region']][] = $en; }
     </table>
 </div>
 
-<!-- Chart.js local + nuestro JS mínimo -->
+<!-- Chart.js local y el JS propio -->
 <script src="assets/js/vendor/chart.umd.min.js"></script>
 <script src="assets/js/graficas.js"></script>

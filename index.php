@@ -1,7 +1,8 @@
 <?php
 /**
- * index.php — Página de Inicio (dashboard) de FinData.
- * Carga el arranque, crea su controlador y le pide mostrar la página.
+ * index.php — Página de entrada de Inicio (dashboard).
+ *
+ * Patrón MVC: incluye el arranque, crea el controlador y delega en él.
  */
 require __DIR__ . '/app/nucleo/arranque.php';
 

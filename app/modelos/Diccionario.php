@@ -1,12 +1,15 @@
 <?php
 /**
- * Diccionario.php — Lee datos/apoyo/diccionario.csv y permite buscar campos
- * sin distinguir mayúsculas ni acentos. La usa MetodologiaControlador.
+ * Diccionario.php — Diccionario de datos con búsqueda.
+ *
+ * Lee datos/apoyo/diccionario.csv y permite buscar campos sin distinguir
+ * mayúsculas ni acentos. La usa MetodologiaControlador.
  */
 class Diccionario {
 
     private static $filas = null;
 
+    /** Carga el diccionario desde el CSV una sola vez por petición. */
     private static function cargar() {
         if (self::$filas === null) {
             self::$filas = LectorCsv::leer(RUTA_BASE . '/datos/apoyo/diccionario.csv');
@@ -14,7 +17,7 @@ class Diccionario {
         return self::$filas;
     }
 
-    /** Nombres de tabla presentes en el diccionario (para el filtro). */
+    /** Nombres de tabla presentes en el diccionario (para el selector de filtro). */
     public static function tablas() {
         $vistas = array();
         foreach (self::cargar() as $r) { $vistas[$r['tabla']] = true; }
@@ -23,8 +26,10 @@ class Diccionario {
 
     /**
      * Busca filas por texto (en campo, identificador y descripción) y por tabla.
-     * @param string $q      texto a buscar ('' = todo)
-     * @param string $tabla  nombre de tabla o 'Todas'
+     *
+     * @param  string $q     Texto a buscar; '' devuelve todas las filas.
+     * @param  string $tabla Nombre de tabla, o 'Todas' para no filtrar por tabla.
+     * @return array         Filas del diccionario que coinciden.
      */
     public static function buscar($q, $tabla) {
         $qn = self::normaliza($q);
@@ -38,7 +43,7 @@ class Diccionario {
         return $out;
     }
 
-    /** Pasa a minúsculas y quita acentos para comparar sin distinguirlos. */
+    /** Pasa a minúsculas y quita acentos para poder comparar sin distinguirlos. */
     public static function normaliza($s) {
         $de = array('á','à','ä','â','é','è','ë','ê','í','ì','ï','î','ó','ò','ö','ô','ú','ù','ü','û','ñ',
                     'Á','É','Í','Ó','Ú','Ñ','Ü');

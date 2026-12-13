@@ -1,10 +1,13 @@
 <?php
 /**
- * InicioControlador.php — Prepara los datos de la página de Inicio (dashboard)
- * y se los entrega a la Vista. Lo llama index.php.
+ * InicioControlador.php — Prepara la página de Inicio (dashboard).
+ *
+ * Valida los filtros de periodo (F1), reúne los KPI nacionales y las series de
+ * las gráficas G1–G4, y entrega todo a la Vista. Lo invoca index.php.
  */
 class InicioControlador {
 
+    /** Reúne KPI, series de evolución y top de cobertura, y muestra el dashboard. */
     public function mostrar() {
         // 1) Validar los filtros de periodo e indicadores (F1).
         $f1 = Filtros::f1($_GET);
@@ -46,7 +49,7 @@ class InicioControlador {
         ));
     }
 
-    /** Lee un valor del KPI con cuidado si faltara. */
+    /** Devuelve un valor del KPI, o null si la columna faltara. */
     private function dato($fila, $clave) {
         return isset($fila[$clave]) ? $fila[$clave] : null;
     }
@@ -57,7 +60,7 @@ class InicioControlador {
         $valores = array();
         foreach ($filas as $f) {
             $etiquetas[] = $f['clave_periodo'];
-            $valores[] = ($f['valor'] === null) ? null : (int) $f['valor']; // null = hueco
+            $valores[] = ($f['valor'] === null) ? null : (int) $f['valor']; // null deja un hueco en la línea
         }
         return array(
             'id' => $id, 'titulo' => $titulo, 'eje' => 'Periodo',

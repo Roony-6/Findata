@@ -1,8 +1,10 @@
 // ============================================================
-// graficas.js — FinData. ÚNICA parte del sitio con JavaScript.
-// Busca los <canvas data-grafica='...'> y los dibuja con Chart.js,
-// usando la paleta del proyecto y formato de números es-MX.
-// Agregar una gráfica nueva NO requiere tocar este archivo.
+// graficas.js — Dibuja las gráficas con Chart.js.
+//
+// Es la única parte del sitio que usa JavaScript. Busca los
+// <canvas data-grafica='...'>, interpreta su JSON y lo renderiza con la paleta
+// del proyecto y formato de números es-MX. Agregar una gráfica nueva no requiere
+// tocar este archivo: basta con generar otro <canvas data-grafica>.
 // ============================================================
 (function () {
   'use strict';
@@ -34,7 +36,7 @@
       };
     });
 
-    // Eje de valores (numérico) vs eje de categorías (etiquetas de texto).
+    // Eje de valores (numérico) frente al eje de categorías (etiquetas de texto).
     var ejeValor = horizontal ? 'x' : 'y';
     var ejeCat   = horizontal ? 'y' : 'x';
     var scales = {};

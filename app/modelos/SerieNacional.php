@@ -1,11 +1,13 @@
 <?php
 /**
- * SerieNacional.php — Consulta la tabla serie_historica_nacional (datos del país).
- * La usa InicioControlador para los KPI (G1) y las gráficas G2 y G3.
+ * SerieNacional.php — Consultas sobre la serie histórica nacional.
+ *
+ * Lee la tabla serie_historica_nacional (totales del país por trimestre).
+ * La usa InicioControlador para los KPI (G1) y las gráficas de evolución (G2, G3).
  */
 class SerieNacional {
 
-    /** KPIs del último corte (20261T): sucursales, cajeros, tpv, corresponsales. */
+    /** KPIs del último corte (20261T): sucursales, cajeros, tpv y corresponsales. */
     public static function obtenerKpis() {
         $sql = 'SELECT clave_periodo, sucursales, cajeros, tpv, corresponsales_unicos
                 FROM serie_historica_nacional
@@ -16,9 +18,12 @@ class SerieNacional {
     }
 
     /**
-     * Serie de un indicador filtrada por años y trimestre.
-     * $indicador se re-valida contra la lista blanca antes de usarlo como columna.
-     * @return array filas [clave_periodo, anio, trimestre, valor]
+     * Devuelve la serie de un indicador filtrada por años y trimestre.
+     *
+     * El indicador se revalida contra la lista blanca antes de usarlo como nombre
+     * de columna, por lo que es seguro interpolarlo en el SQL.
+     *
+     * @return array Filas con [clave_periodo, anio, trimestre, valor].
      */
     public static function obtenerSerie($indicador, $desde, $hasta, $trimestre) {
         // Seguridad: el nombre de columna solo puede salir de la lista blanca.

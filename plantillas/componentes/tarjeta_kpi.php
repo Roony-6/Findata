@@ -1,6 +1,10 @@
 <?php
-/* tarjeta_kpi.php — Una tarjeta de indicador (G1) o de resumen (Explorador).
-   Espera $kpi = ['etiqueta'=>, 'valor'=>, 'decimales'=>?, 'sufijo'=>?]. */
+/*
+ * tarjeta_kpi.php — Tarjeta de un indicador (KPI de Inicio o resumen del Explorador).
+ *
+ * Variable esperada:
+ *   $kpi = ['etiqueta' => string, 'valor' => number, 'decimales' => int?, 'sufijo' => string?]
+ */
 $dec = isset($kpi['decimales']) ? $kpi['decimales'] : 0;
 $suf = isset($kpi['sufijo']) ? $kpi['sufijo'] : '';
 ?>

@@ -1,14 +1,18 @@
 <?php
 /**
- * Metodologia.php — Datos de la ficha técnica que se leen de la base.
- * La usa MetodologiaControlador.
+ * Metodologia.php — Datos de la ficha técnica para la página de Metodología.
+ *
+ * La usa MetodologiaControlador para describir la estructura de los archivos.
  */
 class Metodologia {
 
     /**
-     * Estructura de los 4 CSV: filas leídas en vivo de la base con COUNT(*)
-     * y columnas según el diseño.
-     * @return array filas [archivo, filas, columnas]
+     * Estructura de los 4 CSV de origen.
+     *
+     * El número de filas se consulta en vivo a la base con COUNT(*); el de
+     * columnas es el del diseño de cada archivo.
+     *
+     * @return array Filas con [archivo, filas, columnas].
      */
     public static function estructuraCsv() {
         $pdo = Conexion::obtener();

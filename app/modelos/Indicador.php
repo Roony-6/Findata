@@ -1,21 +1,25 @@
 <?php
 /**
  * Indicador.php — Cálculos estatales que cruzan una métrica con la población.
- * La usan InicioControlador (G4) y ExploradorControlador (resúmenes, G5, G6, T1).
+ *
+ * Produce las filas con la tasa por cada 10,000 adultos. La usan
+ * InicioControlador (G4, top de cobertura) y ExploradorControlador
+ * (resúmenes, G5, G6 y tabla T1). Como defensa adicional, revalida los
+ * nombres de tabla y columna antes de interpolarlos en el SQL.
  */
 class Indicador {
 
-    /** Tablas estatales permitidas (defensa extra). */
+    /** Tablas estatales permitidas (lista blanca, defensa extra). */
     private static $tablas = array('infraestructura_estatal', 'captacion_estatal', 'credito_estatal');
 
-    /** Un nombre de columna es seguro si solo tiene minúsculas, dígitos y guion bajo. */
+    /** Un nombre de columna es seguro si solo lleva minúsculas, dígitos y guion bajo. */
     private static function columnaSegura($nombre) {
         return (bool) preg_match('/^[a-z][a-z0-9_]*$/', (string) $nombre);
     }
 
     /**
-     * Top de entidades por cobertura: métrica por cada 10,000 adultos.
-     * Para G4 de Inicio se usa ts_sucursales (valor fijo, no viene de $_GET).
+     * Top de entidades por cobertura: la métrica por cada 10,000 adultos.
+     * En G4 de Inicio se usa ts_sucursales (valor fijo, no proviene de $_GET).
      */
     public static function topCobertura($metrica = 'ts_sucursales', $limite = 10) {
         if ($metrica !== 'ts_sucursales') { $metrica = 'ts_sucursales'; }
@@ -35,9 +39,11 @@ class Indicador {
 
     /**
      * Filas estatales de una métrica, filtradas por región y por claves de estado.
+     *
      * $tabla y $columna deben venir de CatalogoMetricas (lista blanca); aquí se
-     * revalidan por si acaso. $claves vacío = no filtra por entidad.
-     * @return array filas [clave_estado, estado, region, poblacion_adulta, valor, tasa]
+     * revalidan por seguridad. Un arreglo $claves vacío no filtra por entidad.
+     *
+     * @return array Filas con [clave_estado, estado, region, poblacion_adulta, valor, tasa].
      */
     public static function consultaEstatal($tabla, $columna, $region, array $claves) {
         if (!in_array($tabla, self::$tablas, true)) { $tabla = 'infraestructura_estatal'; }
@@ -57,8 +63,10 @@ class Indicador {
     }
 
     /**
-     * Devuelve, por entidad, varias columnas (para la distribución por sector, G6).
-     * @return array filas [estado, <col1>, <col2>, ...]
+     * Devuelve, por entidad, el conjunto de columnas pedido.
+     * Lo usa la distribución por sector (G6) para obtener el total y sus segmentos.
+     *
+     * @return array Filas con [estado, clave_estado, <col1>, <col2>, ...].
      */
     public static function consultaColumnas($tabla, array $columnas, $region, array $claves) {
         if (!in_array($tabla, self::$tablas, true)) { $tabla = 'infraestructura_estatal'; }
@@ -77,7 +85,7 @@ class Indicador {
         return $st->fetchAll();
     }
 
-    /** Arma la cláusula WHERE (región + claves) con parámetros preparados. */
+    /** Construye la cláusula WHERE (región y claves) con parámetros preparados. */
     private static function filtro($region, array $claves) {
         $cond = array();
         $params = array();

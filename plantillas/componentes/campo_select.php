@@ -1,6 +1,10 @@
 <?php
-/* campo_select.php — Un <select> con etiqueta, para los formularios GET.
-   Espera: $campo = ['name'=>, 'label'=>, 'opciones'=>[valor=>texto], 'valor'=>]. */
+/*
+ * campo_select.php — <select> con su etiqueta, para los formularios GET.
+ *
+ * Variable esperada:
+ *   $campo = ['name' => string, 'label' => string, 'opciones' => [valor => texto], 'valor' => actual]
+ */
 ?>
 <label class="campo">
     <span class="campo__label"><?= e($campo['label']) ?></span>

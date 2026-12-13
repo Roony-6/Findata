@@ -1,10 +1,14 @@
 <?php
 /**
- * pruebas_funcionalidad.php — 12 pruebas (P1 a P12) con valores reales.
- * Imprime una tabla PASA/FALLA y escribe pruebas/resultados.txt.
- * Uso:  php pruebas/pruebas_funcionalidad.php   (terminal)
- *       o en el navegador en modo desarrollo (el .htaccess bloquea pruebas/
- *       por web, así que lo normal es correrlo por terminal).
+ * pruebas_funcionalidad.php — 12 pruebas automáticas (P1 a P12).
+ *
+ * Verifica, contra la base de datos, los conteos de registros, los KPI de
+ * control, las sumas estatales, la validación de filtros, la tasa del grupo, la
+ * búsqueda del diccionario y la exportación CSV. Imprime una tabla PASA/FALLA y
+ * escribe pruebas/resultados.txt.
+ *
+ * Uso: php pruebas/pruebas_funcionalidad.php (por terminal; el .htaccess bloquea
+ * el acceso web a la carpeta pruebas/).
  */
 require __DIR__ . '/../app/nucleo/arranque.php';
 

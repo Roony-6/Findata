@@ -1,13 +1,15 @@
 <?php
 /**
- * MetodologiaControlador.php — Prepara la página de Metodología: ficha técnica,
- * estructura de los CSV, buscador del diccionario, notas de nulos y glosario.
- * Lo llama metodologia.php.
+ * MetodologiaControlador.php — Prepara la página de Metodología.
+ *
+ * Reúne la ficha técnica, la estructura de los CSV, el buscador del diccionario,
+ * las notas de nulos y el glosario, y los entrega a la Vista. Lo invoca metodologia.php.
  */
 class MetodologiaControlador {
 
+    /** Valida la búsqueda del diccionario y arma la página. */
     public function mostrar() {
-        // Buscador del diccionario (formulario GET).
+        // Buscador del diccionario (formulario GET): texto y tabla.
         $q = isset($_GET['q']) ? trim($_GET['q']) : '';
         $tablas = Diccionario::tablas();
         $tablaSel = isset($_GET['tabla']) ? $_GET['tabla'] : 'Todas';

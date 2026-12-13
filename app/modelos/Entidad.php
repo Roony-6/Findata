@@ -1,6 +1,8 @@
 <?php
 /**
- * Entidad.php — Consulta la tabla entidad_federativa (los 32 estados).
+ * Entidad.php — Consultas sobre las 32 entidades federativas.
+ *
+ * Lee la tabla entidad_federativa (población, región y nombre de cada estado).
  */
 class Entidad {
 
@@ -18,7 +20,10 @@ class Entidad {
         return Conexion::obtener()->query($sql)->fetchAll();
     }
 
-    /** Claves de estado de una región ('Todas' => las 32). Sirve para validar F3. */
+    /**
+     * Claves de estado de una región ('Todas' devuelve las 32).
+     * Se usa para validar la selección de entidades del Explorador (F3).
+     */
     public static function clavesPorRegion($region) {
         if ($region === 'Todas') {
             $st = Conexion::obtener()->query('SELECT clave_estado FROM entidad_federativa ORDER BY clave_estado');

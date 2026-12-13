@@ -1,6 +1,8 @@
 <?php
-/* navegacion.php — Encabezado con la marca "FinData" y el menú.
-   Tema del curso: aria-current="page" marca la página activa y CSS la subraya. */
+/*
+ * navegacion.php — Encabezado con la marca "FinData" y el menú principal.
+ * La página activa lleva aria-current="page", que el CSS usa para subrayarla.
+ */
 $paginas = array(
     'inicio'      => array('etiqueta' => 'Inicio',      'archivo' => 'index.php'),
     'explorador'  => array('etiqueta' => 'Explorador',  'archivo' => 'explorador.php'),

@@ -1,11 +1,14 @@
 <?php
 /**
- * ExploradorControlador.php — Prepara la página de Explorador (filtros,
- * resúmenes, G5, G6 y tabla T1) y también genera la descarga CSV.
- * Lo llaman explorador.php (mostrar) y exportar.php (exportar).
+ * ExploradorControlador.php — Prepara la página de Explorador y la descarga CSV.
+ *
+ * Con los filtros validados obtiene las filas estatales y calcula los resúmenes,
+ * las gráficas G5 y G6 y la tabla T1. Lo invocan explorador.php (mostrar) y
+ * exportar.php (exportar).
  */
 class ExploradorControlador {
 
+    /** Consulta las filas filtradas y arma los resúmenes, las gráficas y la tabla. */
     public function mostrar() {
         $f     = Filtros::explorador($_GET);
         $tabla = CatalogoMetricas::tablaDe($f['tema']);
@@ -82,7 +85,7 @@ class ExploradorControlador {
         ));
     }
 
-    /** Descarga CSV de la consulta actual (fputcsv hacia php://output). */
+    /** Descarga en CSV la consulta actual (fputcsv hacia php://output). */
     public function exportar() {
         $f     = Filtros::explorador($_GET);
         $tabla = CatalogoMetricas::tablaDe($f['tema']);
@@ -105,7 +108,10 @@ class ExploradorControlador {
         fclose($salida);
     }
 
-    /** Arma la gráfica G6 o, si el concepto solo existe en un sector, un aviso. */
+    /**
+     * Arma la gráfica G6 (distribución por sector, apilada al 100 %).
+     * Si el concepto de la métrica solo existe en un sector, devuelve un aviso.
+     */
     private function distribucionSector($tema, $info, $tabla, $region, $claves) {
         $concepto = $info['concepto'];
         if ($tema === 'infraestructura') {
@@ -155,7 +161,7 @@ class ExploradorControlador {
         );
     }
 
-    /** Ordena las filas de T1 por una columna validada, ascendente o descendente. */
+    /** Ordena las filas de T1 por una columna validada, de forma ascendente o descendente. */
     private function ordenar(&$filas, $orden, $dir) {
         usort($filas, function ($a, $b) use ($orden) {
             $va = $a[$orden]; $vb = $b[$orden];
