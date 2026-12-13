@@ -1,117 +1,146 @@
-# FinData
+<div align="center">
 
-> Analítica financiera, decisiones más inteligentes.
+<img src="assets/img/logotipo_findata.png" alt="FinData" width="420">
 
-Aplicación web escolar (IPN ESCOM, Desarrollo de Aplicaciones Web) que muestra la
-inclusión financiera en México con datos públicos de la **CNBV**, corte **marzo 2026
-(202603)**. Hecha con **HTML5, CSS3, PHP (compatible desde 7.4) y MariaDB vía PDO**.
-El único JavaScript es para dibujar las gráficas con **Chart.js**.
+**Analítica financiera, decisiones más inteligentes**
+
+### [▶ Ver el sitio en vivo](https://findata.infinityfreeapp.com/)
+
+</div>
 
 ---
 
-## 1. Requisitos
+## Qué es FinData
 
-- **PHP 7.4 o superior** con la extensión `pdo_mysql`.
-- **MariaDB 10.x** (o MySQL equivalente).
-- **Apache** con `mod_rewrite` (recomendado, para que el `.htaccess` proteja las carpetas).
+La CNBV publica su Base de Datos de Inclusión Financiera en un libro de Excel de 19 hojas, con
+encabezados apilados en varias filas y registros agregados intercalados. Ese formato dificulta
+consultar la información, compararla entre estados o seguir su evolución en el tiempo.
 
-## 2. Estructura de carpetas
+**FinData** depura cuatro de esas hojas en un modelo relacional y las presenta en un sitio web
+navegable: un panel de indicadores nacionales, un explorador filtrable por entidad y una página
+de metodología que da trazabilidad a cada dato. Corte de los datos: **marzo 2026 (202603)**.
+
+## Capturas
+
+### Inicio
+![Inicio de FinData](docs/capturas/inicio.png)
+
+### Explorador
+![Explorador de FinData](docs/capturas/explorador.png)
+
+### Resultados del Explorador
+![Resultados del Explorador](docs/capturas/explorador_resultados.png)
+
+### Metodología
+![Metodología de FinData](docs/capturas/metodologia.png)
+
+## Funcionalidades
+
+### Inicio (`index.php`)
+- Tarjetas de **KPI nacionales** del último corte: sucursales, cajeros, TPV, corresponsales y población adulta.
+- **Evolución trimestral** de 20104T a 20261T: infraestructura (G2) y captación/crédito de la banca (G3).
+- **Top 10 de cobertura**: entidades con más unidades por cada 10,000 adultos (G4).
+
+### Explorador (`explorador.php`)
+- Tres **temas**: Infraestructura, Captación y Crédito.
+- **Filtros** por región y por entidad federativa, y selección entre las **54 métricas** del catálogo.
+- **Tarjetas de resumen**: total filtrado, promedio por entidad y tasa del grupo (por 10,000 adultos).
+- Gráfica **G5** (cobertura por entidad), **G6** (distribución por sector, barras apiladas al 100 %) y
+  **tabla ordenable** por columnas.
+- **Descarga en CSV** de la consulta actual.
+
+### Metodología (`metodologia.php`)
+- Ficha técnica (fuente, corte, serie y archivos).
+- **Diccionario de datos** con buscador.
+- Notas de **tratamiento de nulos**.
+- **Glosario** de términos.
+
+## Stack tecnológico
+
+| Capa | Tecnología | Uso |
+|---|---|---|
+| Presentación | HTML5, CSS3 | Estructura y estilos, sin frameworks |
+| Gráficas | Chart.js 4 (local, en `assets/js/vendor/`) | Dibujo de G2–G6 |
+| Lógica | PHP 7.4 o superior (producción en 8.3), MVC ligero | Controladores, modelos y plantillas |
+| Datos | MariaDB / MySQL vía PDO | 5 tablas, consultas preparadas |
+| Servidor | Apache | `.htaccess` y rutas relativas |
+
+
+## Datos
+
+- **Fuente:** CNBV, [Bases de Datos de Inclusión Financiera](https://www.gob.mx/cnbv/acciones-y-programas/bases-de-datos-de-inclusion-financiera), corte marzo 2026 (202603).
+- **4 archivos CSV:** `historico_nacional`, `infraestructura_estados`, `captacion_estados` y `credito_estados`.
+- **5 tablas:** `serie_historica_nacional` (serie trimestral nacional), `entidad_federativa` (32 estados) y las temáticas `infraestructura_estatal`, `captacion_estatal` y `credito_estatal`.
+- **Nota:** la suma de las 32 entidades puede diferir ligeramente del total nacional porque la CNBV registra algunas unidades sin estado identificado ("No identificado").
+
+## Estructura del proyecto
 
 ```
 findata/
-├── index.php, explorador.php, metodologia.php   # páginas
-├── exportar.php, instalar.php                    # descarga CSV e instalador
-├── app/           núcleo (Conexion, Vista, LectorCsv), modelos, controladores, ayudantes
-├── plantillas/    base (cabecera, navegación, pie), componentes y páginas
-├── assets/        css/findata.css, js/graficas.js, js/vendor/chart.umd.min.js, img/
-├── config/        config.ejemplo.php (plantilla) y config.php (real, NO se versiona)
-├── datos/         csv/ (4 CSV), apoyo/ (diccionario, catálogo, glosario), sql/ (esquema y datos)
-├── pruebas/       pruebas_funcionalidad.php y pruebas_interfaz.md
-└── docs/          documento de diseño y diagramas (Mermaid)
+├── index.php, explorador.php, metodologia.php, exportar.php   # páginas
+├── app/            # MVC ligero: nucleo, modelos, controladores, ayudantes
+├── plantillas/     # vistas: base, componentes y paginas
+├── assets/         # css, js, js/vendor (Chart.js) e img
+├── config/         # config.ejemplo.php (se copia a config.php)
+├── datos/          # csv/, apoyo/, sql/ (esquema.sql y datos.sql) y generar_datos.php
+├── pruebas/        # pruebas_funcionalidad.php
+├── docs/           # FinData_TerceraEntrega.pdf y capturas/
+├── .htaccess
+└── README.md
 ```
 
-## 3. Desarrollo local
+## Instalación local
 
-Opción **XAMPP** (recomendada, usa Apache y respeta el `.htaccess`):
-1. Copia la carpeta `findata/` dentro de `htdocs`.
-2. Arranca Apache y MySQL desde el panel de XAMPP.
-3. Abre `http://localhost/findata/`.
+**Requisitos:** PHP 7.4 o superior con `pdo_mysql`, MariaDB 10.x o MySQL, y Apache (por ejemplo XAMPP).
 
-Opción **servidor embebido de PHP** (rápida para probar; no aplica `.htaccess`):
-```bash
-cd findata
-php -S localhost:8000
-# abre http://localhost:8000/
-```
+1. Copia la carpeta del proyecto a tu servidor web (en XAMPP, dentro de `htdocs/`).
+2. Copia la plantilla de configuración y llénala con tus datos:
+   ```bash
+   cp config/config.ejemplo.php config/config.php
+   ```
+3. Crea la base de datos e importa los dos SQL, en este orden (phpMyAdmin o terminal):
+   ```bash
+   mysql -u USUARIO -p BASE < datos/sql/esquema.sql
+   mysql -u USUARIO -p BASE < datos/sql/datos.sql
+   ```
+4. Abre el sitio en el navegador (por ejemplo `http://localhost/findata/`).
 
-## 4. Configuración
+> `datos/sql/datos.sql` solo se regenera si cambian los CSV, con `php datos/generar_datos.php`.
 
-Copia la plantilla y pon tus datos reales:
-```bash
-cp config/config.ejemplo.php config/config.php
-```
-Edita `config/config.php`: `host`, `puerto`, `base`, `usuario`, `contrasena`,
-`modo` (`desarrollo` muestra errores; `produccion` los oculta) y `token_instalador`.
-**`config.php` nunca se sube a Git/GitHub** (lo ignora `.gitignore`).
 
-## 5. Generar `datos.sql` (solo si cambian los CSV)
-
-```bash
-php datos/generar_datos.php
-```
-Lee los 4 CSV, corre las validaciones **V1–V9** y, si todo pasa, reescribe
-`datos/sql/datos.sql`. Si alguna validación falla, se detiene y explica cuál.
-
-## 6. Instalar la base de datos (tres vías)
-
-Primero crea la base y un usuario (una sola vez):
-```sql
-CREATE DATABASE findata CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'findata'@'localhost' IDENTIFIED BY 'TuContraseña';
-GRANT ALL PRIVILEGES ON findata.* TO 'findata'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-- **a) phpMyAdmin:** importa primero `datos/sql/esquema.sql` y luego `datos/sql/datos.sql`.
-- **b) Terminal:**
-  ```bash
-  mysql -u findata -p findata < datos/sql/esquema.sql
-  mysql -u findata -p findata < datos/sql/datos.sql
-  ```
-- **c) Solo FTP:** abre `instalar.php?token=TU_TOKEN` (el de `config.php`). Ejecuta los
-  dos archivos, muestra las verificaciones V1–V9 contra la base y te pide **borrar
-  `instalar.php`** al terminar. Si el token no coincide, responde 403.
-
-## 7. Subir al servidor por FTP/FileZilla
-
-1. Conéctate por SFTP/FTP y sube **el contenido de `findata/`** a la carpeta web
-   (p. ej. `/var/www/html/findata/`). Como las rutas son relativas, funciona también
-   dentro de una subcarpeta.
-2. En FileZilla activa **Servidor → Forzar mostrar archivos ocultos** para que suba
-   el `.htaccess` (es la protección de seguridad).
-3. Crea en el servidor `config/config.php` con las credenciales del servidor y
-   `modo = 'produccion'`. **No subas** `config.php` de pruebas con `modo desarrollo`.
-4. No subas la carpeta `.git/`.
-5. Instala la base por cualquiera de las 3 vías y, si usaste `instalar.php`, **bórralo**.
-
-## 8. Correr las pruebas
+## Pruebas
 
 ```bash
 php pruebas/pruebas_funcionalidad.php
 ```
-Imprime una tabla PASA/FALLA (P1–P12) y escribe `pruebas/resultados.txt`.
-Las pruebas de interfaz se llenan a mano en `pruebas/pruebas_interfaz.md`.
 
-## 9. Solución de problemas comunes
+Ejecuta **12 pruebas (P1–P12)** contra la base de datos (conteos de registros, KPI de control, suma
+estatal, validación de filtros, tasa del grupo, búsqueda del diccionario y exportación CSV) e imprime
+una tabla PASA/FALLA. Requiere la base cargada y `config/config.php` configurado.
 
-- **Acentos raros (�):** asegúrate de que la base use `utf8mb4` y que `config.php`
-  apunte a ella; el proyecto fuerza `charset=utf8mb4` en la conexión.
-- **Error de conexión:** revisa host, usuario, contraseña y que la base `findata`
-  exista. Con `modo = 'desarrollo'` verás el mensaje exacto.
-- **Página en blanco:** suele ser un error de PHP oculto; pon `modo = 'desarrollo'`
-  para verlo, o revisa el log de Apache.
-- **Se ve el listado de archivos en vez de la página:** asegúrate de abrir la carpeta
-  correcta (`.../findata/`) y de que exista `index.php`.
-- **Las gráficas no aparecen:** revisa que `assets/js/vendor/chart.umd.min.js` se haya
-  subido. Si falta, descárgalo una vez desde
-  `https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js`.
+## Seguridad
+
+- **PDO con consultas preparadas** en todas las consultas a la base.
+- **Listas blancas** para los nombres de tabla y columna (en `Filtros` y en el catálogo de métricas);
+  nunca se usan directamente los valores de `$_GET`.
+- **Escapado de salida** con la función `e()` (`htmlspecialchars`).
+- **`.htaccess`** que restringe el acceso web a `app/`, `config/`, `datos/`, `plantillas/` y `pruebas/`.
+- `config/config.php` (credenciales reales) queda **fuera del repositorio** (`.gitignore`).
+
+## Documentación
+
+Documento completo del proyecto: [`docs/FinData_TerceraEntrega.pdf`](docs/FinData_TerceraEntrega.pdf).
+
+## Equipo
+
+Proyecto académico del **Instituto Politécnico Nacional — Escuela Superior de Cómputo (ESCOM)**,
+Licenciatura en Ciencia de Datos, unidad de aprendizaje *Desarrollo de Aplicaciones Web*, grupo **4AV1**.
+
+- Domínguez Chimal Alan Eduardo
+- González Miranda Joseline L.
+- Roldán Cruz Roony
+
+## Créditos de datos
+
+Los datos provienen de la **Comisión Nacional Bancaria y de Valores (CNBV)** y son de acceso público.
+Este es un proyecto académico, sin fines de lucro.
