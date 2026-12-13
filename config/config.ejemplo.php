@@ -23,9 +23,4 @@ return array(
     // 'desarrollo' muestra errores detallados (para programar y depurar).
     // 'produccion' los oculta (para el servidor final).
     'modo'       => 'desarrollo',
-
-    // --- Instalador por FTP (instalar.php) ---
-    // Token secreto para proteger  instalar.php?token=...
-    // Cámbialo por un texto único y difícil de adivinar.
-    'token_instalador' => 'cambia-este-token',
 );

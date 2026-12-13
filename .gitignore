@@ -1,24 +1,19 @@
-# === FinData: qué NO se sube a Git / GitHub ===
+# === FinData — archivos que NO se publican en el repositorio ===
 
-# Notas internas del proyecto (se quedan en local, no se publican).
-/CLAUDE.md
-/PROMPT_CLAUDE_CODE.md
+# Credenciales reales (cada quien crea su config.php desde config.ejemplo.php)
+config/config.php
+datos/config.php
+
+# Notas internas / archivos de asistentes
+CLAUDE.md
+PROMPT_CLAUDE_CODE.md
 .claude/
 
-# Credenciales reales de la base de datos. Cada quien crea su propio config.php
-# a partir de config/config.ejemplo.php. NUNCA debe llegar a GitHub.
-/config/config.php
+# Resultados de pruebas (se regeneran al correr pruebas_funcionalidad.php)
+pruebas/resultados.txt
 
-# Resultados de las pruebas (se regeneran al correr pruebas_funcionalidad.php).
-/pruebas/resultados.txt
-
-# Configuraciones de subida FTP/SFTP con contraseñas, por si alguna vez se crean
-# DENTRO de findata/. Así no se filtran al repositorio compartido.
-sftp.json
-.vscode/sftp.json
-.ftpconfig
-sync_config.json
-sync_config.jsonc
+# Comprimidos
+*.zip
 
 # Editores / IDE
 .vscode/
@@ -32,7 +27,7 @@ sync_config.jsonc
 Thumbs.db
 desktop.ini
 
-# Temporales y registros
+# Logs y temporales
 *.log
 *.bak
 *.tmp
